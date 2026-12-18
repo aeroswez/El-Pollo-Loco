@@ -1,0 +1,11 @@
+class Cloud extends MoveableObject{
+    position_Y = 20;
+    height = 250;
+    width = 500;
+
+    constructor(){
+        super().loadImage('./assets/img/5_background/layers/4_clouds/1.png');
+        this.position_X = Math.random()*500;
+    }
+
+}

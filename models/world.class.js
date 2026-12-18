@@ -7,8 +7,12 @@ class World{
     new Chicken()
     ]
 
+    clouds = [
+        new Cloud()
+    ];
+
     ctx;
-    canvas
+    canvas;
 
     constructor(canvas){
         this.ctx = canvas.getContext('2d');
@@ -23,6 +27,10 @@ class World{
 
         this.enemies.forEach(enemy => {
             this.ctx.drawImage(enemy.img , enemy.position_X, enemy.position_Y, enemy.width, enemy.height);
+        })
+
+        this.clouds.forEach(cloud =>{
+            this.ctx.drawImage(cloud.img, cloud.position_X, cloud.position_Y, cloud.width, cloud.height);
         })
         let self = this;
         requestAnimationFrame(function(){
