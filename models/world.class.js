@@ -11,6 +11,12 @@ class World{
         new Cloud()
     ];
 
+    backgroundObjects = [
+        new BackgrounfObject('./assets/img/5_background/layers/3_third_layer/1.png' , 0),
+        new BackgrounfObject('./assets/img/5_background/layers/2_second_layer/1.png' , 0),
+        new BackgrounfObject('./assets/img/5_background/layers/1_first_layer/1.png' , 0)
+    ];
+
     ctx;
     canvas;
 
@@ -23,18 +29,25 @@ class World{
 
     draw(){
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        this.ctx.drawImage(this.character.img, this.character.position_X, this.character.position_Y, this.character.width, this.character.height);
+        this.addObjectsToMap(this.backgroundObjects);
+        this.addToMap(this.character);
+        this.addObjectsToMap(this.enemies);
+        this.addObjectsToMap(this.clouds);
+        
 
-        this.enemies.forEach(enemy => {
-            this.ctx.drawImage(enemy.img , enemy.position_X, enemy.position_Y, enemy.width, enemy.height);
-        })
-
-        this.clouds.forEach(cloud =>{
-            this.ctx.drawImage(cloud.img, cloud.position_X, cloud.position_Y, cloud.width, cloud.height);
-        })
         let self = this;
         requestAnimationFrame(function(){
             self.draw();
         })
+    }
+
+    addObjectsToMap(objects){
+         objects.forEach(o =>{
+            this.addToMap(o);
+        })
+    }
+
+    addToMap(mo){
+        this.ctx.drawImage(mo.img, mo.position_X, mo.position_Y, mo.width, mo.height);
     }
 }
