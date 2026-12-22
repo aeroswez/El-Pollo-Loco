@@ -30,6 +30,7 @@ class Character extends MoveableObject{
                 this.position_X -=this.speed;
                 this.otherDirection = true;
             }
+            this.world.camera_x = -this.position_X;
             
         }, 1000/60);
 
