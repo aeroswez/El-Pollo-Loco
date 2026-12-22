@@ -7,6 +7,7 @@ class MoveableObject{
     speed = 0.15;
     imageCache = {};
     currentImage = 0;
+    otherDirection = false;
 
 
     loadImage(path){
@@ -24,7 +25,7 @@ class MoveableObject{
     }
 
     moveRight(){
-        console.log("Moving right");
+         
     }
 
     moveLeft(){
