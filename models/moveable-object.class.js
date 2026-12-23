@@ -25,6 +25,18 @@ class MoveableObject{
         });
     }
 
+    draw(ctx){
+        ctx.drawImage(this.img, this.position_X, this.position_Y, this.width, this.height);
+    }
+
+    drawFrame(ctx){
+        ctx.beginPath();
+        ctx.lineWidth = '5';
+        ctx.strokeStyle = 'blue';
+        ctx.rect(this.position_X, this.position_Y, this.width, this.height);
+        ctx.stroke();
+    }
+
     moveRight(){
         this.position_X += this.speed;  
     }

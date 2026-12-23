@@ -1,5 +1,5 @@
 class Character extends MoveableObject{
-    height = 280;
+    height = 255;
     position_Y = 80;
     speed = 10;
     IMAGES_WALKING = [
