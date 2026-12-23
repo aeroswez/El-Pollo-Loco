@@ -1,6 +1,6 @@
 class Character extends MoveableObject{
     height = 280;
-    position_Y = 155;
+    position_Y = 80;
     speed = 10;
     IMAGES_WALKING = [
            './assets/img/2_character_pepe/2_walk/W-21.png',
@@ -17,6 +17,7 @@ class Character extends MoveableObject{
         super().loadImage('./assets/img/2_character_pepe/2_walk/W-21.png');
         this.loadImages(this.IMAGES_WALKING);
         this.animate();
+        this.applyGravity();
     }
 
     animate(){

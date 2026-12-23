@@ -8,7 +8,8 @@ class MoveableObject{
     imageCache = {};
     currentImage = 0;
     otherDirection = false;
-
+    speedY = 0;
+    acceleration = 1;
 
     loadImage(path){
         this.img = new Image();
@@ -39,5 +40,13 @@ class MoveableObject{
         let path = images[i];
         this.img = this.imageCache[path];
         this.currentImage++;
+    }
+
+    applyGravity(){
+        setInterval( () => {
+            if(this.position_Y < 180)
+            this.position_Y -= this.speedY;
+            this.speedY -= this.acceleration;
+        }, 1000/25);
     }
 }
