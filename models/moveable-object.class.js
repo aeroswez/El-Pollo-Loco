@@ -30,11 +30,14 @@ class MoveableObject{
     }
 
     drawFrame(ctx){
-        ctx.beginPath();
-        ctx.lineWidth = '5';
-        ctx.strokeStyle = 'blue';
-        ctx.rect(this.position_X, this.position_Y, this.width, this.height);
-        ctx.stroke();
+        if(this instanceof Character || this instanceof Chicken){
+            ctx.beginPath();
+            ctx.lineWidth = '5';
+            ctx.strokeStyle = 'blue';
+            ctx.rect(this.position_X, this.position_Y, this.width, this.height);
+            ctx.stroke();
+        }
+
     }
 
     moveRight(){
@@ -66,5 +69,12 @@ class MoveableObject{
 
     jump(){
         this.speedY = 30;
+    }
+
+    isColliding(mo){
+       return this.position_X + this.width > mo.position_X &&
+            this.position_Y + this.height > mo.position_Y &&
+            this.position_X < mo.position_X &&
+            this.position_Y < mo.position_Y + mo.height;
     }
 }

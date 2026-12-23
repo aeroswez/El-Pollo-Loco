@@ -13,6 +13,7 @@ class World{
         this.keyboard = keyboard;
         this.draw();
         this.setWorld();
+        this.checkCollision();
     }
 
     setWorld(){
@@ -65,5 +66,15 @@ class World{
     flipImageBack(mo){
         mo.position_X = mo.position_X * -1;
         this.ctx.restore();
+    }
+
+    checkCollision(){
+        setInterval(() => {
+            this.level.enemies.forEach(enemy => {
+                if(this.character.isColliding(enemy)){
+                    console.log("Colliding", enemy);
+                }
+            })     
+        }, 1000);
     }
 }
