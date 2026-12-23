@@ -44,9 +44,13 @@ class MoveableObject{
 
     applyGravity(){
         setInterval( () => {
-            if(this.position_Y < 180)
+            if(this.isaboveGround())
             this.position_Y -= this.speedY;
             this.speedY -= this.acceleration;
         }, 1000/25);
+    }
+
+    isaboveGround(){
+        return this.position_Y < 180;
     }
 }
