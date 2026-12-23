@@ -44,6 +44,10 @@ class Character extends MoveableObject{
                 this.position_X -=this.speed;
                 this.otherDirection = true;
             }
+
+            if(this.world.keyboard.UP){
+                this.speedY = 20;
+            }
             this.world.camera_x = -this.position_X +100;
             
         }, 1000/60);
