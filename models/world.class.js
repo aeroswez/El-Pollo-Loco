@@ -52,6 +52,12 @@ class World{
         }
         this.ctx.drawImage(mo.img, mo.position_X, mo.position_Y, mo.width, mo.height);
 
+        this.ctx.beginPath();
+        this.ctx.lineWidth = '5';
+        this.ctx.strokeStyle = 'blue';
+        this.ctx.rect(mo.position_X, mo.position_Y, mo.width, mo.height);
+        this.ctx.stroke();
+
         if(mo.otherDirection){
             mo.position_X = mo.position_X * -1;
             this.ctx.restore();

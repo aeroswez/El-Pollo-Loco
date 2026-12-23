@@ -9,7 +9,7 @@ class MoveableObject{
     currentImage = 0;
     otherDirection = false;
     speedY = 0;
-    acceleration = 1;
+    acceleration = 2.5;
 
     loadImage(path){
         this.img = new Image();
@@ -26,13 +26,11 @@ class MoveableObject{
     }
 
     moveRight(){
-         
+        this.position_X += this.speed;  
     }
 
     moveLeft(){
-         setInterval( () => {
-            this.position_X -= this.speed;
-        }, 1000/60)
+        this.position_X -= this.speed;  
     }
 
     playAnimation(images){
@@ -52,5 +50,9 @@ class MoveableObject{
 
     isaboveGround(){
         return this.position_Y < 180;
+    }
+
+    jump(){
+        this.speedY = 30;
     }
 }
