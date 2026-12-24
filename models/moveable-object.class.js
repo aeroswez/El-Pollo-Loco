@@ -10,6 +10,8 @@ class MoveableObject{
     otherDirection = false;
     speedY = 0;
     acceleration = 2.5;
+    energy = 100;
+    lastHit = 0;
 
     loadImage(path){
         this.img = new Image();
@@ -49,7 +51,7 @@ class MoveableObject{
     }
 
     playAnimation(images){
-        let i = this.currentImage % this.IMAGES_WALKING.length;
+        let i = this.currentImage % images.length;
         let path = images[i];
         this.img = this.imageCache[path];
         this.currentImage++;
@@ -76,5 +78,26 @@ class MoveableObject{
             this.position_Y + this.height > mo.position_Y &&
             this.position_X < mo.position_X &&
             this.position_Y < mo.position_Y + mo.height;
+    }
+
+    hit(){
+        this.energy -= 5;
+        if(this.energy < 0){
+            this.energy = 0;
+        }
+        else{
+            this.lastHit = new Date().getTime();
+        }
+    }
+
+    isHurt(){
+        let timePassed = new Date().getTime() - this.lastHit;
+        timePassed = timePassed/1000;
+        return timePassed < 1;
+
+    }
+
+    isDead(){
+        return this.energy == 0;
     }
 }
