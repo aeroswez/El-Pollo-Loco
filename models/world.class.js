@@ -27,6 +27,7 @@ class World{
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         this.ctx.translate(this.camera_x, 0);
         this.addObjectsToMap(this.level.backgroundObjects);
+        this.addObjectsToMap(this.level.coins);
         this.addToMap(this.character);
         this.addObjectsToMap(this.level.enemies);
        
@@ -96,8 +97,17 @@ class World{
                     this.character.hit();
                     this.statusBar.setPercentage(this.character.energy);
                 }
-            })     
+            });
 
+        this.level.coins = this.level.coins.filter(coin => {
+        if (this.character.isColliding(coin)) {
+            console.log('Coin collected');
+            return false;
+        }
+        return true;
+    });
     }
 
+   
 }
+
