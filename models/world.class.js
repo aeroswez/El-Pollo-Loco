@@ -1,6 +1,7 @@
 class World{
 
     character = new Character();
+    statusBar = new StatusBar();
     level = level1;
     ctx;
     canvas;
@@ -29,6 +30,7 @@ class World{
         this.addObjectsToMap(this.level.enemies);
        
         this.addObjectsToMap(this.level.clouds);
+        this.addToMap(this.statusBar);
         this.ctx.translate(-this.camera_x, 0);
         
 
