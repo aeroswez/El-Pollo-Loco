@@ -2,6 +2,7 @@ class World{
 
     character = new Character();
     statusBar = new StatusBar();
+    throwableObjects = [];
     level = level1;
     ctx;
     canvas;
@@ -14,7 +15,7 @@ class World{
         this.keyboard = keyboard;
         this.draw();
         this.setWorld();
-        this.checkCollision();
+        this.run();
     }
 
     setWorld(){
@@ -30,7 +31,12 @@ class World{
         this.addObjectsToMap(this.level.enemies);
        
         this.addObjectsToMap(this.level.clouds);
+        this.addObjectsToMap(this.throwableObjects);
+
+        this.ctx.translate(-this.camera_x, 0);
         this.addToMap(this.statusBar);
+        this.ctx.translate(this.camera_x, 0);
+        
         this.ctx.translate(-this.camera_x, 0);
         
 
@@ -70,13 +76,28 @@ class World{
         this.ctx.restore();
     }
 
-    checkCollision(){
+    run(){
         setInterval(() => {
-            this.level.enemies.forEach(enemy => {
-                if(this.character.isColliding(enemy)){
-                    this.character.hit();
-                }
-            })     
+            this.checkCollisions();   
+            this.checkThrowObjects();
         }, 200);
     }
+
+    checkThrowObjects(){
+        if(this.keyboard.D){
+            let bottle = new ThrowableObject(this.character.position_X, this.character.position_Y);
+            this.throwableObjects.push(bottle);
+        }
+    }
+
+    checkCollisions(){
+        this.level.enemies.forEach(enemy => {
+                if(this.character.isColliding(enemy)){
+                    this.character.hit();
+                    this.statusBar.setPercentage(this.character.energy);
+                }
+            })     
+
+    }
+
 }

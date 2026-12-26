@@ -34,7 +34,11 @@ class MoveableObject extends DrawableObject{
     }
 
     isaboveGround(){
+        if(this instanceof ThrowableObject){
+            return true;
+        } else {
         return this.position_Y < 180;
+        }
     }
 
     jump(){
