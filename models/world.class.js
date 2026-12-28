@@ -13,6 +13,7 @@ class World{
     coinsCollected = 0;
     bottlesCollected = 0;
     totalCoins = level1.coins.length;
+    totalBottles = level1.salsaBottles.length;
 
     constructor(canvas, keyboard){
         this.ctx = canvas.getContext('2d');
@@ -121,7 +122,7 @@ class World{
      this.level.salsaBottles = this.level.salsaBottles.filter(bottle => {
         if (this.character.isColliding(bottle)) {
             this.bottlesCollected++;
-            const percentage = (this.coinsCollected / this.totalCoins) * 100;
+            const percentage = (this.coinsCollected / this.totalBottles) * 100;
             this.salsaBottleStatusBar.setPercentage(percentage);
             return false;
         }
@@ -129,6 +130,18 @@ class World{
     });
 
     }
+
+    checkThrowObjects() {
+    if (this.keyboard.D && this.bottlesCollected > 0) {
+        this.bottlesCollected--;
+        this.throwableObjects.push(new ThrowableObject(
+            this.character.position_X,
+            this.character.position_Y
+        ));
+        const percentage = (this.bottlesCollected / this.totalBottles) * 100;
+        this.salsaBottleStatusBar.setPercentage(percentage);
+    }
+}
 
    
 }
