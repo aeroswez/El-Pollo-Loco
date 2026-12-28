@@ -103,11 +103,14 @@ class World{
 
     checkCollisions(){
         this.level.enemies.forEach(enemy => {
-                if(this.character.isColliding(enemy)){
+                if(!enemy.dead && this.character.isColliding(enemy)){
                     this.character.hit();
                     this.statusBar.setPercentage(this.character.energy);
                 }
             });
+              this.throwableObjects = this.throwableObjects.filter(bottle =>
+        !bottle.isSplashed
+     );
 
         this.level.coins = this.level.coins.filter(coin => {
         if (this.character.isColliding(coin)) {
@@ -133,20 +136,19 @@ class World{
         if (bottle.isSplashed) return;
 
         this.level.enemies.forEach(enemy => {
-            if (enemy instanceof Chicken && !enemy.dead &&
+            if ((enemy instanceof Chicken || enemy instanceof Endboss) && !enemy.dead &&
                 bottle.isColliding(enemy)) {
                 bottle.splash();
                 enemy.hitByBottle();
             }
         });
     });
+   
 
-    this.level.enemies = this.level.enemies.filter(enemy => !enemy.dead);
-
-    this.throwableObjects = this.throwableObjects.filter(bottle =>
-        !bottle.isSplashed
-    );
-
+    //this.level.enemies = this.level.enemies.filter(enemy => !enemy.dead);
+    this.level.enemies = this.level.enemies.filter(enemy =>
+    !(enemy instanceof Chicken && enemy.removeChicken)
+);
     }
 
     checkThrowObjects() {
@@ -160,6 +162,8 @@ class World{
         this.salsaBottleStatusBar.setPercentage(percentage);
     }
 }
+
+
 
    
 }

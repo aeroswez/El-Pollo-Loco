@@ -3,6 +3,9 @@ class Endboss extends MoveableObject{
     height = 400;
     width = 250;
     position_Y = 50;
+    bottleHits = 0;
+    dead = false;
+    deadAnimationPlayed = false;
 
     IMAGES_WALKING = [
         './assets/img/4_enemie_boss_chicken/2_alert/G5.png',
@@ -15,16 +18,55 @@ class Endboss extends MoveableObject{
         './assets/img/4_enemie_boss_chicken/2_alert/G12.png'
     ];
 
+    IMAGES_DEAD = [
+    './assets/img/4_enemie_boss_chicken/5_dead/G24.png',
+    './assets/img/4_enemie_boss_chicken/5_dead/G25.png',
+    './assets/img/4_enemie_boss_chicken/5_dead/G26.png'
+    ];
+
     constructor(){
          super().loadImage(this.IMAGES_WALKING[0]);
          this.loadImages(this.IMAGES_WALKING);
+         this.loadImages(this.IMAGES_DEAD);
          this.position_X = 2500;
          this.animate();
     }
 
     animate(){
         setInterval(() => {
-           this.playAnimation(this.IMAGES_WALKING);
+            if(this.dead){
+                this.playDeadAnimation()
+            } else {
+                this.playAnimation(this.IMAGES_WALKING);
+            }
+           
         }, 200)
     }
+
+    hitByBottle() {
+    this.bottleHits++;
+
+    if (this.bottleHits >= 3) {
+        this.dead = true;
+    }
+}
+
+playDeadAnimation() {
+    if (this.dead && !this.deadAnimationPlayed) {
+        this.deadAnimationPlayed = true;
+        let frame = 0;
+
+        const deadInterval = setInterval(() => {
+            this.img = this.imageCache[this.IMAGES_DEAD[frame]];
+            frame++;
+
+            if (frame >= this.IMAGES_DEAD.length) {
+                clearInterval(deadInterval);
+                this.img = this.imageCache[
+                    this.IMAGES_DEAD[this.IMAGES_DEAD.length - 1]
+                ];
+            }
+        }, 200);
+    }
+}
 }

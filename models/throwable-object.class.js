@@ -1,5 +1,6 @@
 class ThrowableObject extends MoveableObject{
     isSplashed = false;
+    isOnGround = false;
     
     IMAGES = [
         './assets/img/6_salsa_bottle/bottle_rotation/1_bottle_rotation.png',
@@ -17,10 +18,16 @@ class ThrowableObject extends MoveableObject{
         './assets/img/6_salsa_bottle/bottle_rotation/bottle_splash/6_bottle_splash.png'
     ];
 
+    IMAGES_GROUND = [
+    './assets/img/6_salsa_bottle/1_salsa_bottle_on_ground.png',
+    './assets/img/6_salsa_bottle/2_salsa_bottle_on_ground.png'
+    ];
+
     constructor(x, y){
         super().loadImage('./assets/img/6_salsa_bottle/salsa_bottle.png');
         this.loadImages(this.IMAGES);
         this.loadImages(this.IMAGES_SPLASH);
+        this.loadImages(this.IMAGES_GROUND);
         this.position_X = x;
         this.position_Y = y;
         this.height = 60;
@@ -66,6 +73,29 @@ playSplashAnimation() {
 
         if (frame >= this.IMAGES_SPLASH.length) {
             clearInterval(splashInterval);
+        }
+    }, 100);
+}
+
+fallToGround() {
+    if (this.isOnGround || this.isSplashed) return;
+
+    this.isOnGround = true;
+    this.playGroundAnimation();
+}
+
+playGroundAnimation() {
+    let frame = 0;
+
+    const groundInterval = setInterval(() => {
+        this.img = this.imageCache[this.IMAGES_GROUND[
+            frame % this.IMAGES_GROUND.length
+        ]];
+        frame++;
+
+        if (frame === 8) {
+            clearInterval(groundInterval);
+            this.isRemoved = true;
         }
     }, 100);
 }
