@@ -3,6 +3,7 @@ class World{
     character = new Character();
     statusBar = new StatusBar();
     coinStatusBar = new CoinStatusBar();
+    salsaBottleStatusBar = new SalsaBottleStatusBar();
     throwableObjects = [];
     level = level1;
     ctx;
@@ -10,6 +11,7 @@ class World{
     keyboard;
     camera_x = 0;
     coinsCollected = 0;
+    bottlesCollected = 0;
     totalCoins = level1.coins.length;
 
     constructor(canvas, keyboard){
@@ -42,6 +44,7 @@ class World{
         this.ctx.translate(-this.camera_x, 0);
         this.addToMap(this.statusBar);
         this.addToMap(this.coinStatusBar);
+        this.addToMap(this.salsaBottleStatusBar);
         this.ctx.translate(this.camera_x, 0);
         
         this.ctx.translate(-this.camera_x, 0);
@@ -117,9 +120,9 @@ class World{
 
      this.level.salsaBottles = this.level.salsaBottles.filter(bottle => {
         if (this.character.isColliding(bottle)) {
-            //this.bottlesCollected++;
-            //const percentage = (this.coinsCollected / this.totalCoins) * 100;
-           // this.salsaBottleStatusBar.setPercentage(percentage);
+            this.bottlesCollected++;
+            const percentage = (this.coinsCollected / this.totalCoins) * 100;
+            this.salsaBottleStatusBar.setPercentage(percentage);
             return false;
         }
         return true;
