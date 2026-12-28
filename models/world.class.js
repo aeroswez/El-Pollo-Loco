@@ -122,12 +122,30 @@ class World{
      this.level.salsaBottles = this.level.salsaBottles.filter(bottle => {
         if (this.character.isColliding(bottle)) {
             this.bottlesCollected++;
-            const percentage = (this.coinsCollected / this.totalBottles) * 100;
+            const percentage = (this.bottlesCollected / this.totalBottles) * 100;
             this.salsaBottleStatusBar.setPercentage(percentage);
             return false;
         }
         return true;
     });
+
+     this.throwableObjects.forEach(bottle => {
+        if (bottle.isSplashed) return;
+
+        this.level.enemies.forEach(enemy => {
+            if (enemy instanceof Chicken && !enemy.dead &&
+                bottle.isColliding(enemy)) {
+                bottle.splash();
+                enemy.hitByBottle();
+            }
+        });
+    });
+
+    this.level.enemies = this.level.enemies.filter(enemy => !enemy.dead);
+
+    this.throwableObjects = this.throwableObjects.filter(bottle =>
+        !bottle.isSplashed
+    );
 
     }
 
