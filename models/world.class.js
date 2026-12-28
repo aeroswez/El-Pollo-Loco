@@ -31,11 +31,13 @@ class World{
         this.ctx.translate(this.camera_x, 0);
         this.addObjectsToMap(this.level.backgroundObjects);
         this.addObjectsToMap(this.level.coins);
+        
         this.addToMap(this.character);
         this.addObjectsToMap(this.level.enemies);
        
         this.addObjectsToMap(this.level.clouds);
         this.addObjectsToMap(this.throwableObjects);
+        this.addObjectsToMap(this.level.salsaBottles);
 
         this.ctx.translate(-this.camera_x, 0);
         this.addToMap(this.statusBar);
@@ -112,6 +114,17 @@ class World{
         }
         return true;
     });
+
+     this.level.salsaBottles = this.level.salsaBottles.filter(bottle => {
+        if (this.character.isColliding(bottle)) {
+            //this.bottlesCollected++;
+            //const percentage = (this.coinsCollected / this.totalCoins) * 100;
+           // this.salsaBottleStatusBar.setPercentage(percentage);
+            return false;
+        }
+        return true;
+    });
+
     }
 
    

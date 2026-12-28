@@ -41,7 +41,19 @@ const level1 = new Level(
         new Coin(525, 140),
         new Coin(850, 120),
         new Coin(1100, 150),
+        new Coin(1300, 85),
         new Coin(1600, 220),
         new Coin(1600,270),
+    ],
+
+    [
+        new SalsaBottle(250, 50),
+        new SalsaBottle(500, 50),
+        new SalsaBottle(480, 120),
+        new SalsaBottle(800, 120),
+        new SalsaBottle(950, 70),
+        new SalsaBottle(1000, 140),
+        new SalsaBottle(1700, 30),
+        new SalsaBottle(1800, 60)
     ]
 );
