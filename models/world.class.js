@@ -2,12 +2,15 @@ class World{
 
     character = new Character();
     statusBar = new StatusBar();
+    coinStatusBar = new CoinStatusBar();
     throwableObjects = [];
     level = level1;
     ctx;
     canvas;
     keyboard;
     camera_x = 0;
+    coinsCollected = 0;
+    totalCoins = level1.coins.length;
 
     constructor(canvas, keyboard){
         this.ctx = canvas.getContext('2d');
@@ -36,6 +39,7 @@ class World{
 
         this.ctx.translate(-this.camera_x, 0);
         this.addToMap(this.statusBar);
+        this.addToMap(this.coinStatusBar);
         this.ctx.translate(this.camera_x, 0);
         
         this.ctx.translate(-this.camera_x, 0);
@@ -101,7 +105,9 @@ class World{
 
         this.level.coins = this.level.coins.filter(coin => {
         if (this.character.isColliding(coin)) {
-            console.log('Coin collected');
+            this.coinsCollected++;
+            const percentage = (this.coinsCollected / this.totalCoins) * 100;
+            this.coinStatusBar.setPercentage(percentage);
             return false;
         }
         return true;
