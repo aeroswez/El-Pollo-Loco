@@ -14,6 +14,7 @@ class World{
     bottlesCollected = 0;
     totalCoins = level1.coins.length;
     totalBottles = level1.salsaBottles.length;
+    previousCharacterBottom = this.character.position_Y + this.character.height;
 
     constructor(canvas, keyboard){
         this.ctx = canvas.getContext('2d');
@@ -103,9 +104,26 @@ class World{
 
     checkCollisions(){
         this.level.enemies.forEach(enemy => {
-                if(!enemy.dead && this.character.isColliding(enemy)){
-                    this.character.hit();
-                    this.statusBar.setPercentage(this.character.energy);
+                if(enemy instanceof Chicken && !enemy.dead && this.character.isColliding(enemy)){
+                    
+                    const characterBottom = this.character.position_Y + this.character.height;
+                    const isStomping = this.character.speedY < 0 &&
+                                        this.previousCharacterBottom <= enemy.position_Y &&
+                                        characterBottom >= enemy.position_Y;
+
+                if (isStomping) {
+                    enemy.kill();
+                    this.character.speedY = 20;
+                } else {
+                this.character.hit();
+                this.statusBar.setPercentage(this.character.energy);
+    }
+                    
+                    
+                    
+                    //this.character.hit();
+                    //this.statusBar.setPercentage(this.character.energy);
+
                 }
             });
               this.throwableObjects = this.throwableObjects.filter(bottle =>
@@ -147,8 +165,10 @@ class World{
 
     //this.level.enemies = this.level.enemies.filter(enemy => !enemy.dead);
     this.level.enemies = this.level.enemies.filter(enemy =>
-    !(enemy instanceof Chicken && enemy.removeChicken)
-);
+    !(enemy instanceof Chicken && enemy.removeChicken));
+
+    this.previousCharacterBottom =
+    this.character.position_Y + this.character.height;
     }
 
     checkThrowObjects() {

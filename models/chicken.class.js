@@ -52,6 +52,8 @@ class Chicken extends MoveableObject{
                 this.removeChicken = true;
             
         }, 1500);
+    } else {
+        this.kill();
     }
 }
 
@@ -60,5 +62,14 @@ class Chicken extends MoveableObject{
 
     this.deadAnimationPlayed = true;
     this.img = this.imageCache[this.IMAGE_DEAD];
+}
+
+kill(){
+    if(this.dead) return;
+    this.dead = true;
+    this.playDeadAnimation();
+    setTimeout(() => {
+        this.removeChicken = true;
+    }, 1500);
 }
 }
