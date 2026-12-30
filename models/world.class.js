@@ -104,7 +104,7 @@ class World{
 
     checkCollisions(){
         this.level.enemies.forEach(enemy => {
-                if(enemy instanceof Chicken && !enemy.dead && this.character.isColliding(enemy)){
+                if((enemy instanceof Chicken || enemy instanceof Endboss) && !enemy.dead && this.character.isColliding(enemy)){
                     
                     const characterBottom = this.character.position_Y + this.character.height;
                     const isStomping = this.character.speedY < 0 &&

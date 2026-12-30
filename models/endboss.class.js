@@ -35,7 +35,7 @@ class Endboss extends MoveableObject{
         super().loadImage(this.IMAGES_ALERT[0]);
         this.loadImages(this.IMAGES_ALERT);
         this.loadImages(this.IMAGES_DEAD);
-        this.position_X = 2500 + Math.random()*500;
+        this.position_X = 2400 + Math.random()*500;
         this.loadImages(this.IMAGES_WALKING);
         this.speed = 0.1 + Math.random() * 0.5;
         this.animate();
