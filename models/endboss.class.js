@@ -7,7 +7,7 @@ class Endboss extends MoveableObject{
     dead = false;
     deadAnimationPlayed = false;
 
-    IMAGES_WALKING = [
+    IMAGES_ALERT = [
         './assets/img/4_enemie_boss_chicken/2_alert/G5.png',
         './assets/img/4_enemie_boss_chicken/2_alert/G6.png',
         './assets/img/4_enemie_boss_chicken/2_alert/G7.png',
@@ -18,6 +18,13 @@ class Endboss extends MoveableObject{
         './assets/img/4_enemie_boss_chicken/2_alert/G12.png'
     ];
 
+    IMAGES_WALKING = [
+        './assets/img/4_enemie_boss_chicken/1_walk/G1.png',
+        './assets/img/4_enemie_boss_chicken/1_walk/G2.png',
+        './assets/img/4_enemie_boss_chicken/1_walk/G3.png',
+        './assets/img/4_enemie_boss_chicken/1_walk/G4.png'
+    ];
+
     IMAGES_DEAD = [
     './assets/img/4_enemie_boss_chicken/5_dead/G24.png',
     './assets/img/4_enemie_boss_chicken/5_dead/G25.png',
@@ -25,14 +32,22 @@ class Endboss extends MoveableObject{
     ];
 
     constructor(){
-         super().loadImage(this.IMAGES_WALKING[0]);
-         this.loadImages(this.IMAGES_WALKING);
-         this.loadImages(this.IMAGES_DEAD);
-         this.position_X = 2500;
-         this.animate();
+        super().loadImage(this.IMAGES_ALERT[0]);
+        this.loadImages(this.IMAGES_ALERT);
+        this.loadImages(this.IMAGES_DEAD);
+        this.position_X = 2500 + Math.random()*500;
+        this.loadImages(this.IMAGES_WALKING);
+        this.speed = 0.1 + Math.random() * 0.5;
+        this.animate();
     }
 
     animate(){
+
+        setInterval( () => {
+            if(!this.dead) {
+           this.moveLeft();
+            }
+        }, 1000/60);
         setInterval(() => {
             if(this.dead){
                 this.playDeadAnimation()
