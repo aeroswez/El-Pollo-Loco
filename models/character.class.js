@@ -1,6 +1,6 @@
 class Character extends MoveableObject{
     height = 255;
-    position_Y = 80;
+    position_Y = 70;
     speed = 10;
     IMAGES_WALKING = [
            './assets/img/2_character_pepe/2_walk/W-21.png',

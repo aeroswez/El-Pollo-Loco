@@ -118,7 +118,8 @@ class World{
 
     checkCollisions(){
         this.level.enemies.forEach(enemy => {
-                if((enemy instanceof Chicken || enemy instanceof Endboss) && !enemy.dead && this.character.isColliding(enemy)){
+                if((enemy instanceof Chicken || enemy instanceof Endboss || enemy instanceof SmallChicken) 
+                    && !enemy.dead && this.character.isColliding(enemy)){
                     
                     const characterBottom = this.character.position_Y + this.character.height;
                     const isStomping = this.character.speedY < 0 &&
@@ -179,7 +180,7 @@ class World{
 
     //this.level.enemies = this.level.enemies.filter(enemy => !enemy.dead);
     this.level.enemies = this.level.enemies.filter(enemy =>
-    !(enemy instanceof Chicken && enemy.removeChicken));
+    !((enemy instanceof Chicken || enemy instanceof SmallChicken) && enemy.removeChicken));
 
     this.previousCharacterBottom =
     this.character.position_Y + this.character.height;
