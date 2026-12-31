@@ -52,7 +52,10 @@ class Character extends MoveableObject{
     }
 
     animate(){
+       
          setInterval( () => {
+            if (!window.gameStarted) return;
+
             if(this.world.keyboard.RIGHT && this.position_X < this.world.level.level_end_x){
                 this.moveRight();
                 this.otherDirection = false;  

@@ -22,7 +22,8 @@ class World{
         this.keyboard = keyboard;
         this.draw();
         this.setWorld();
-        this.run();
+        this.run(); 
+    
     }
 
     setWorld(){
@@ -31,6 +32,7 @@ class World{
 
 
     draw(){
+      
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         this.ctx.translate(this.camera_x, 0);
         this.addObjectsToMap(this.level.backgroundObjects);
@@ -56,6 +58,7 @@ class World{
         requestAnimationFrame(function(){
             self.draw();
         })
+    
     }
 
     addObjectsToMap(objects){
@@ -90,6 +93,8 @@ class World{
 
     run(){
         setInterval(() => {
+            if (!window.gameStarted) return;
+
             this.checkCollisions();   
             this.checkThrowObjects();
             if (this.character.isDead()) {

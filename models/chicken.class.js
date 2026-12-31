@@ -27,11 +27,13 @@ class Chicken extends MoveableObject{
      animate(){
         
         setInterval( () => {
-            if(!this.dead) {
+            if(window.gameStarted && !this.dead) {
            this.moveLeft();
             }
         }, 1000/60)
         setInterval(() => {
+            if (!window.gameStarted) return;
+
             if(this.dead){
                 this.playDeadAnimation();
             } else{

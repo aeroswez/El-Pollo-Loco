@@ -3,6 +3,7 @@ let ctx;
 let world;
 let keyboard = new Keyboard();
 let gameOverTimer;
+window.gameStarted = false;
 
 function init(){
     canvas = document.getElementById("canvas");
@@ -71,8 +72,19 @@ document.addEventListener("keyup", (e) =>{
 
 function startGame() {
     document.getElementById('homeScreen').style.display = 'none';
-    
+    window.gameStarted = false;
     world = new World(canvas, keyboard);
+    world.character.position_Y = -255;
+    world.character.speedY = 0;
+
+    const landingInterval = setInterval(() => {
+        if (world.character.position_Y >= 180) {
+            world.character.position_Y = 180;
+            world.character.speedY = 0;
+            window.gameStarted = true;
+            clearInterval(landingInterval);
+        }
+    }, 40);
 }
 
 function openSettings() {
