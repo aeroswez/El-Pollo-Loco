@@ -144,7 +144,7 @@ canvas{
     border-radius: 5px;
 }
 
-.game-over-screen {
+.game-over-screen{
     position: absolute;
     top: 0;
     left: 0;
@@ -173,6 +173,8 @@ canvas{
     border: none;
     border-radius: 5px;
 }
+
+
 
 
 

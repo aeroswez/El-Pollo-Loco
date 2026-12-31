@@ -100,6 +100,12 @@ class World{
             if (this.character.isDead()) {
                 showGameOver();
             }
+          
+           const endboss = this.level.enemies.find(enemy => enemy instanceof Endboss);
+
+            if (endboss && endboss.dead) {
+                showGameWon();
+            }
         }, 200);
     }
 
