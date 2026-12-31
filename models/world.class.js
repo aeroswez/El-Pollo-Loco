@@ -92,6 +92,9 @@ class World{
         setInterval(() => {
             this.checkCollisions();   
             this.checkThrowObjects();
+            if (this.character.isDead()) {
+                showGameOver();
+            }
         }, 200);
     }
 

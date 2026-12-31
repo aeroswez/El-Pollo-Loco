@@ -17,6 +17,7 @@ body{
 }
 
 canvas{
+    display: block;
     background-color: black;
 }
 
@@ -115,6 +116,7 @@ canvas{
     position: relative;
     width: 720px;
     height: 480px;
+   
 }
 
 .home-screen {
@@ -123,15 +125,54 @@ canvas{
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 20px;
+    gap: 10px;
     background: rgba(11, 31, 58, 0.85);
+    background-image: url('./assets/img/9_intro_outro_screens/start/startscreen_1.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
 }
 
 .home-screen button {
+   margin-top: 5px;
     width: 220px;
     padding: 15px;
     font-size: 20px;
     cursor: pointer;
+    background-color: #ca8a04;
+    border: none;
+    border-radius: 5px;
 }
+
+.game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: #000;
+}
+
+.game-over-screen img {
+    max-width: 90%;
+    max-height: 75%;
+    object-fit: contain;
+}
+
+.game-over-screen button {
+    padding: 12px 28px;
+    font-size: 20px;
+    cursor: pointer;
+    background-color: #ca8a04;
+    border: none;
+    border-radius: 5px;
+}
+
+
 

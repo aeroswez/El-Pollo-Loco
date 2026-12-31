@@ -2,13 +2,18 @@ let canvas;
 let ctx;
 let world;
 let keyboard = new Keyboard();
+let gameOverTimer;
 
 function init(){
     canvas = document.getElementById("canvas");
    
     document.getElementById('startButton').addEventListener('click', startGame);
     document.getElementById('settingsButton').addEventListener('click', openSettings);
-    
+    document.getElementById('replayButton').addEventListener('click', replayGame);
+    if (sessionStorage.getItem('autoStart') === 'true') {
+    sessionStorage.removeItem('autoStart');
+    startGame();
+}
 }
 
 document.addEventListener("keydown", (e) =>{
@@ -72,4 +77,18 @@ function startGame() {
 
 function openSettings() {
     document.getElementById('settingsDialog').showModal();
+}
+
+function showGameOver() {
+    if (gameOverTimer) return;
+
+    gameOverTimer = setTimeout(() => {
+        const gameOverScreen = document.getElementById('gameOverScreen');
+        gameOverScreen.style.display = 'flex';
+    }, 1000);
+}
+
+function replayGame() {
+    sessionStorage.setItem('autoStart', 'true');
+    location.reload();
 }
