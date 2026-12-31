@@ -12,6 +12,8 @@ function init(){
     document.getElementById('settingsButton').addEventListener('click', openSettings);
     document.getElementById('replayButton').addEventListener('click', replayGame);
     document.getElementById('winReplayButton').addEventListener('click', replayGame);
+    document.getElementById('homeFromLoss').addEventListener('click',homeScreen);
+    document.getElementById('homeFromWin').addEventListener('click',homeScreen);
     if (sessionStorage.getItem('autoStart') === 'true') {
     sessionStorage.removeItem('autoStart');
     startGame();
@@ -110,4 +112,10 @@ function showGameWon(){
     setInterval(() => {const gameWonScreen = document.getElementById('gameWonScreen');
         gameWonScreen.style.display = 'flex';
 },1000);
+}
+
+function homeScreen(){
+     sessionStorage.removeItem('autoStart');
+     location.reload();
+    document.getElementById('homeScreen').style.display = 'flex';
 }
