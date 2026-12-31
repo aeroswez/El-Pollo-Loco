@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1f3a"/>
+      <stop offset="1" stop-color="#243b64"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5b35c"/>
+      <stop offset="1" stop-color="#d97745"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="480" fill="url(#sky)"/>
+
+  <path d="M0 270 L95 205 L175 260 L260 180 L350 258 L445 190 L535 265 L620 215 L720 275 L720 355 L0 355Z" fill="#e35d50"/>
+  <path d="M0 305 L105 255 L190 300 L300 225 L390 295 L495 238 L585 300 L675 250 L720 280 L720 370 L0 370Z" fill="#bd3f46"/>
+
+  <path d="M0 342 C120 320 220 350 330 336 C445 322 555 352 720 328 L720 480 L0 480Z" fill="url(#sand)"/>
+
+  <g fill="#1f6f70">
+    <path d="M82 416 L94 416 L94 365 C94 356 101 350 109 350 C117 350 124 356 124 365 L124 382 L134 382 C141 382 146 387 146 394 L146 402 L134 402 L134 395 C134 392 132 390 129 390 L124 390 L124 416 L137 416 L137 432 L69 432 L69 416Z"/>
+  </g>
+</svg>

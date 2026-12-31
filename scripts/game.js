@@ -5,8 +5,10 @@ let keyboard = new Keyboard();
 
 function init(){
     canvas = document.getElementById("canvas");
-    world = new World(canvas, keyboard);
-    console.log("My character is", world.character);
+   
+    document.getElementById('startButton').addEventListener('click', startGame);
+    document.getElementById('settingsButton').addEventListener('click', openSettings);
+    
 }
 
 document.addEventListener("keydown", (e) =>{
@@ -61,3 +63,13 @@ document.addEventListener("keyup", (e) =>{
     }
   
 })
+
+function startGame() {
+    document.getElementById('homeScreen').style.display = 'none';
+    
+    world = new World(canvas, keyboard);
+}
+
+function openSettings() {
+    document.getElementById('settingsDialog').showModal();
+}

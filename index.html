@@ -29,31 +29,75 @@
 
 </head>
 <body onload="init()">
-
     <h1>Ell Pollo Loco</h1>
-    <canvas id= "canvas" width="720" height="480">
-
-    </canvas>
-    
-    <div class='gamecontrols'>
-        <p>Game controls</p>
-        <div class='controls'>
-            <div class = 'leftright'>
-                <p>Left &#10594;</p>
-                <p>Right &#10596;</p>
-                <p>Throw Bottle <strong>D/d</strong></p>
-            </div>
-
-            <div class='leftright'>
-                <p>Up &#10595;</p>
-                <p>Down &#10597;</p>
-            </div>
-        </div>
+  <div class="canvas-wrapper">
+  
+    <canvas id= "canvas" width="720" height="480"></canvas>
+       <div id="homeScreen" class="home-screen">
         
-       
-        
-
+        <button id="startButton">▶ Start Game</button>
+        <button id="settingsButton">⚙ Game Settings</button>
     </div>
+</div>
+<dialog id="settingsDialog">
+    <h2>Game Settings</h2>
+    <label>
+        <input type="checkbox" checked>
+        Sound
+    </label>
+    <button onclick="settingsDialog.close()">Close</button>
+</dialog>
+
+   
+    
+    <br><br><br>
+
+     <div class="controls-container">
+    <h2 class="controls-title">Game Controls</h2>
+
+    <div class="controls-grid">
+      <div class="control-item">
+        <span class="label">Left</span>
+        <span class="arrow-badge">
+          <svg viewBox="0 0 24 24" class="arrow-icon">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="control-item">
+        <span class="label">Right</span>
+        <span class="arrow-badge">
+          <svg viewBox="0 0 24 24" class="arrow-icon">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="control-item">
+        <span class="label">Up</span>
+        <span class="arrow-badge">
+          <svg viewBox="0 0 24 24" class="arrow-icon">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="control-item">
+        <span class="label">Down</span>
+        <span class="arrow-badge">
+          <svg viewBox="0 0 24 24" class="arrow-icon">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="control-item action-key">
+        <span class="label">Throw Bottle</span>
+        <span class="key-badge">D / d</span>
+      </div>
+    </div>
+  </div>
     
 
 

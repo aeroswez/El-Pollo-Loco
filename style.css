@@ -7,6 +7,12 @@ body{
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    min-height: 100vh;
+    background-image: url('./assets/img/background-image.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
 
 }
 
@@ -27,5 +33,105 @@ canvas{
     display: flex;
     gap: 40px;
     
+}
+
+
+
+.controls-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  background-color: #fb923c;
+  padding: 24px 32px;
+  border-radius: 24px;
+  box-shadow: 0 6px 0 #ea580c;
+  max-width: 540px;
+}
+
+.controls-title {
+  color: #000000; /* Black text */
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.controls-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #fdba74;
+  padding: 8px 16px;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #f97316;
+}
+
+.label {
+  color: #000000; /* Black text */
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.arrow-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background-color: #7c2d12;
+  border-radius: 50%;
+  box-shadow: 0 2px 0 #431407;
+}
+
+.arrow-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #fde047; /* Bright yellow arrow */
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.key-badge {
+  color: #000000; /* Black text */
+  background-color: #fde047;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 1rem;
+  box-shadow: 0 2px 0 #ca8a04;
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 720px;
+    height: 480px;
+}
+
+.home-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: rgba(11, 31, 58, 0.85);
+}
+
+.home-screen button {
+    width: 220px;
+    padding: 15px;
+    font-size: 20px;
+    cursor: pointer;
 }
 
